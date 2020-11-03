@@ -1,4 +1,3 @@
-# StaticMap Service
 ![Logo](./images/logo-96.png)
 
 StaticMap Service enables you to create you own static map image generation service using openstreetmap.org maps.
