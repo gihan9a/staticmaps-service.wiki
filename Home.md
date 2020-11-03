@@ -1,4 +1,6 @@
 # StaticMap Service
+![Logo](./images/logo-96.png)
+
 StaticMap Service enables you to create you own static map image generation service using openstreetmap.org maps.
 
 This API provides an alternative API service to the "Google Maps Static API". Hence, the parameters behave close to the Google Maps Static API
