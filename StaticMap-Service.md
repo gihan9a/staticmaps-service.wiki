@@ -68,3 +68,21 @@ Maps of same center location with different image formats.
 
 ![Multiple markers](./images/multiple-markers-200.jpeg)
 ![Multiple markers](./images/multiple-markers-200-1.jpeg)
+
+## Map With Path
+
+The path parameter defines a set of one or more locations connected by a path to overlay on the map image. The path parameter takes set of value assignments (path descriptors) of the following format:  
+
+`path=pathStyles|pathLocation1|pathLocation2|...`
+
+Note that both path points are separated from each other using the pipe character (`|`). Because both style information and point information is delimited via the pipe character, style information must appear first in any path descriptor.
+
+### Path Styles
+
+The set of path style descriptors is a series of value assignments separated by the pipe (`|`) character. This style descriptor defines the visual attributes to use when displaying the path. These style descriptors contain the following key/value assignments:
+
+- `weight`: (optional) specifies the thickness of the path in pixels. If no weight parameter is set, the path will appear in its default thickness (5 pixels).
+- `color`: (optional) specifies a color 32-bit hexadecimal value (example: `color=FFFFCCFF`), or from the set {`black`, `brown`, `green`, `purple`, `yellow`, `blue`, `gray`, `orange`, `red`, `white`}.  
+When a 32-bit hex value is specified, the last two characters specify the 8-bit alpha transparency value. This value varies between `00` (completely transparent) and `FF` (completely opaque). Note that transparencies are supported in paths, though they are not supported for markers.
+
+In order to draw a path, the path parameter must also be passed two or more points. The API will then connect the path along those points, in the specified order. Each pathPoint is denoted in the pathDescriptor separated by the `|` (pipe) character.
