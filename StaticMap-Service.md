@@ -121,3 +121,35 @@ In order to draw a path, the path parameter must also be passed two or more poin
 `?path=weight:5|color:black|40.711148,-74.003352|40.700720,-73.990098&markers=color:black|40.711148,-74.003352|40.700720,-73.990098&size=200x200`  
 
 ![Path with markers](./images/path-with-markers-200.jpeg)
+
+## Map With Polygon
+
+Adds a polygon to the map. Polygon is the same as a `path` but first and last coordinate are equal. See [Map With Path](#map-with-path) for detailed description.
+
+`path=pathStyles|pathLocation1|pathLocation2|...|pathLocation1`
+
+### Polygon Styles
+
+In addition to the [Path Styles](#path-styles) following extra styles available for polygon.
+
+- `fillcolor`: (optional) indicates both that the path marks off a polygonal area and specifies the fill color to use as an overlay within that area. You can skip adding the last location the same as the first location by providing `fillcolor` style configuration to the `path`. It will automatically connect the first and last locations.  
+Note, however, that any stroke on the exterior of the filled area will not be closed unless you specifically provide the same beginning and end location.
+
+
+### Examples
+
+`?path=40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606|40.757956,-73.985536&size=200x200`  
+
+![Polygon default](./images/polygon-default-200.jpeg)  
+
+`?path=fillcolor:ffffff88|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606&size=200x200`  
+
+![Polygon open](./images/polygon-open-200.jpeg)
+
+`?path=fillcolor:ffffff88|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606|40.757956,-73.985536&size=200x200`  
+
+![Polygon](./images/polygon-200.jpeg)  
+
+`?path=fillcolor:ffffff88|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606|40.757956,-73.985536&markers=color:black|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606&size=200x200`  
+
+![Polygon with markers](./images/polygon-with-markers-200.jpeg)  
