@@ -12,7 +12,13 @@ Parameters are provided as HTTP `GET` query parameters.
 ### Location Parameters
 
 - `center` (required if markers or path not present) defines the center of the map. This parameter takes a location as either a comma-separated {latitude,longitude} pair (e.g. "40.714728,-73.998672") identifying a unique location on the face of the earth.
-- `zoom` (required if markers or path not present) defines the zoom level of the map, which determines the magnification level of the map. This parameter takes a numerical value corresponding to the zoom level of the region desired.
+- `zoom` (required if markers or path not present) defines the zoom level of the map, which determines the magnification level of the map. This parameter takes a numerical value corresponding to the zoom level of the region desired.  
+The following list shows the approximate level of detail you can expect to see at each zoom level:  
+`1`: World  
+`5`: Landmass/continent  
+`10`: City  
+`15`: Streets  
+`20`: Buildings
 
 ### Map Parameters
 
@@ -31,7 +37,7 @@ The API must be able to precisely identify locations on the map, both to focus t
 
 Several parameters (such as the `markers` and `path` parameters) take multiple locations. In those cases, the locations are separated by the pipe (|) character.
 
-## Map with center location
+## Map With Center Location
 
 Maps of same center location with different zoom sizes(11, 12).  
 `?center=40.714728,-73.998672&zoom=11&size=400x300`  
@@ -54,14 +60,26 @@ Maps of same center location with different image formats.
 ![Simple center jpeg](./images/simple-center-size-200.jpeg)
 ![Simple center png](./images/simple-center-size-200.png)
 
-## Map with markers
+## Map With Markers
 
-### Single marker
+The `markers` parameter defines a set of one or more markers (map pins) at a set of locations.
+
+The `markers` parameter takes set of value assignments (marker descriptors) of the following format:
+
+`markers=markerStyles|markerLocation1| markerLocation2|...` etc.
+
+The set of markerStyles is declared at the beginning of the markers declaration and consists of zero or more style descriptors separated by the pipe character (`|`), followed by a set of one or more locations also separated by the pipe character (`|`).
+
+Because both style information and location information is delimited via the pipe character, style information must appear first in any marker descriptor.
+
+### Examples
+
+#### Single Marker
 `?markers=40.714728,-73.998672&size=200x200`  
 
 ![Simple marker](./images/markers-200.jpeg)
 
-### Multiple markers
+#### Multiple Markers
 
 `?markers=40.714728,-73.998672|63.259591,-144.667969&size=200x200`  
 `?markers=40.714728,-73.998672|40.714728,-73.798672&size=200x200`  
@@ -86,3 +104,20 @@ The set of path style descriptors is a series of value assignments separated by 
 When a 32-bit hex value is specified, the last two characters specify the 8-bit alpha transparency value. This value varies between `00` (completely transparent) and `FF` (completely opaque). Note that transparencies are supported in paths, though they are not supported for markers.
 
 In order to draw a path, the path parameter must also be passed two or more points. The API will then connect the path along those points, in the specified order. Each pathPoint is denoted in the pathDescriptor separated by the `|` (pipe) character.
+
+### Examples
+
+#### Simple path
+`?path=40.714728,-73.998672|40.714728,-73.598672&size=200x200`  
+
+![Path](./images/path-200-1.jpeg)
+
+#### Path with multiple locations and styles
+`?path=weight:7|color:green|40.748689,-73.985133|40.749771,-73.987734|40.752928,-73.985472|40.754116,-73.988323|40.757951,-73.985572&size=200x200`  
+
+![Path with styles](./images/path-styles-multiple-200.jpeg)
+
+#### Path with markers
+`?path=weight:5|color:black|40.711148,-74.003352|40.700720,-73.990098&markers=color:black|40.711148,-74.003352|40.700720,-73.990098&size=200x200`  
+
+![Path with markers](./images/path-with-markers-200.jpeg)
