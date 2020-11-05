@@ -89,7 +89,7 @@ Because both style information and location information is delimited via the pip
 
 ## Map With Path
 
-The path parameter defines a set of one or more locations connected by a path to overlay on the map image. The path parameter takes set of value assignments (path descriptors) of the following format:  
+The `path` parameter defines a set of one or more locations connected by a path to overlay on the map image. The path parameter takes set of value assignments (path descriptors) of the following format:  
 
 `path=pathStyles|pathLocation1|pathLocation2|...`
 
@@ -138,18 +138,65 @@ Note, however, that any stroke on the exterior of the filled area will not be cl
 
 ### Examples
 
+#### Simple polygon
+
 `?path=40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606|40.757956,-73.985536&size=200x200`  
 
 ![Polygon default](./images/polygon-default-200.jpeg)  
+
+#### With Custom Styles
+`?path=weight:3|color:red|fillcolor:ffffff88|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606|40.757956,-73.985536&size=200x200`  
+
+![Polygon](./images/polygon-200.jpeg)
+
+#### Polygon without adding start location as end location
 
 `?path=fillcolor:ffffff88|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606&size=200x200`  
 
 ![Polygon open](./images/polygon-open-200.jpeg)
 
-`?path=fillcolor:ffffff88|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606|40.757956,-73.985536&size=200x200`  
-
-![Polygon](./images/polygon-200.jpeg)  
-
+#### With Markers
 `?path=fillcolor:ffffff88|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606|40.757956,-73.985536&markers=color:black|40.757956,-73.985536|40.748462,-73.985645|40.751604,-73.975606&size=200x200`  
 
 ![Polygon with markers](./images/polygon-with-markers-200.jpeg)  
+
+
+## Map With Text
+
+The `text` parameter defines a text overlay on the map image. The `text` parameter takes set of value assignments (text descriptors) of the following format:  
+
+`text=textStyles|textLocation`
+
+Note that both path points are separated from each other using the pipe character (`|`). Because both style information and point information is delimited via the pipe character, style information must appear first in any path descriptor.
+
+### Text Styles
+
+The set of text style descriptors is a series of value assignments separated by the pipe (`|`) character. This style descriptor defines the visual attributes to use when displaying the text. These style descriptors contain the following key/value assignments
+
+- `value`: (required) The text you want to deploy on the map. Only alpha numeric chracters are supported for `text` parameter
+- `color`: (optional) specifies a color 32-bit hexadecimal value (example: `color=FFFFCCFF`), or from the set {`black`, `brown`, `green`, `purple`, `yellow`, `blue`, `gray`, `orange`, `red`, `white`}.  
+- `weight`: (optional) specifies the thickness of the text in pixels. If no weight parameter is set, the text will appear in its default thickness (1 pixel).
+- `fillcolor`: (optional) indicates the fill color of the text
+- `font`: (optional) Font family you want use for the text. Only supports following font families. `Arial`, `Times New Roman`, `Courier New`.
+- `size`: (optional) Font size. Default to 12.
+- `anchor`: (optional) Anchor of the text where location should glue to. `start`, `middle`, `end` are the supported values
+
+### Examples
+
+#### Simple map
+
+`?text=content:Hello%20World|40.714728,-73.998672&size=200x200`  
+
+![Simple text](./images/text-simple-200.jpeg)
+
+#### Text with styles
+
+`?text=content:Hello%20World|color:red|weight:2|font:Times%20New%20Roman|fontsize:30|fillcolor:yellow|40.714728,-73.998672&size=200x200`  
+
+![Text with styles](./images/text-with-styles-200.jpeg)
+
+#### Text with marker
+
+`?text=content:Hello%20World|color:red|weight:2|font:Times%20New%20Roman|fontsize:15|anchor:start|40.714728,-73.998672&markers=color:red|40.714828,-73.998672&size=200x200`
+
+![Text and marker](./images/text-and-marker-200.jpeg)
