@@ -2,10 +2,10 @@
 
 StaticMap Service enables you to create you own static map image generation service using openstreetmap.org maps.
 
-This API provides an alternative API service to the "Google Maps Static API". Hence, the parameters behave close to the Google Maps Static API
+This API provides an alternative API service to the "Google Maps Static API". The URL parameters behave close to the Google Maps Static API.
 
 ## Parameters
-Parameters are provided as HTTP `GET` query parameters.  
+Parameters provide as HTTP `GET` query parameters to the web service API.  
 
 `<your base url>?parameters`
 
@@ -22,7 +22,7 @@ The following list shows the approximate level of detail you can expect to see a
 
 ### Map Parameters
 
-- `size` (required) defines the rectangular dimensions of the map image. This parameter takes a string of the form {width}x{height}. Eg, 500x400 defines a map 500 pixels wide by 400 pixels high.
+- `size` (required) defines the rectangular dimensions of the map image. This parameter takes a string of the form `{width}x{height}`. Eg, 500x400 defines a map 500 pixels wide by 400 pixels high image output.
 - `format` (optional) defines the format of the resulting image. There are several possible formats including JPEG, PNG, and WEBP types. Which format you use depends on how you intend to present the image. WEBP typically provides greater compression, while PNG provides greater detail. For more information, see Image Formats.
 
 ### Feature Parameters
@@ -32,10 +32,22 @@ The following list shows the approximate level of detail you can expect to see a
 ### URL Size Restriction
 @TODO
 
+### Errors
+If validation fails for a particular API, it sends `application/json` response with error details.
+
+Eg.
+
+```json
+{
+    "data": "error",
+    "error": "Invalid zoom value. zoom value should be a integer eg. 10"
+}
+```
+
 ## Specifying Locations
 The API must be able to precisely identify locations on the map, both to focus the map at the correct location (using the `center` parameter) and/or to place any optional placemarks (using the `markers` parameter) at locations on the map. The API uses numbers (latitude and longitude values) to specify these locations. These values identify a geocoded location.
 
-Several parameters (such as the `markers` and `path` parameters) take multiple locations. In those cases, the locations are separated by the pipe (|) character.
+Several parameters (such as the `markers` and `path` parameters) take multiple locations. In those cases, the locations are separated by the pipe (`|`) character.
 
 ## Map With Center Location
 
@@ -124,7 +136,8 @@ In order to draw a path, the path parameter must also be passed two or more poin
 
 ## Map With Polygon
 
-Adds a polygon to the map. Polygon is the same as a `path` but first and last coordinate are equal. See [Map With Path](#map-with-path) for detailed description.
+Adds a polygon to the map. Polygon is the same as a `path` but first and last coordinate are equal. See [Map With Path](#map-with-path) for detailed description.  
+Note to draw a polygon, 3 or more locations must be specified.
 
 `path=pathStyles|pathLocation1|pathLocation2|...|pathLocation1`
 
@@ -133,8 +146,9 @@ Adds a polygon to the map. Polygon is the same as a `path` but first and last co
 In addition to the [Path Styles](#path-styles) following extra styles available for polygon.
 
 - `fillcolor`: (optional) indicates both that the path marks off a polygonal area and specifies the fill color to use as an overlay within that area. You can skip adding the last location the same as the first location by providing `fillcolor` style configuration to the `path`. It will automatically connect the first and last locations.  
-Note, however, that any stroke on the exterior of the filled area will not be closed unless you specifically provide the same beginning and end location.
-
+Note, however, that any stroke on the exterior of the filled area will not be closed unless you specifically provide the same beginning and end location.  
+`fillcolor` accepts same values as `color` parameter. `fillcolor` specifies a color 32-bit hexadecimal value (example: `color=FFFFCCFF`), or from the set {`black`, `brown`, `green`, `purple`, `yellow`, `blue`, `gray`, `orange`, `red`, `white`}.  
+When a 32-bit hex value is specified, the last two characters specify the 8-bit alpha transparency value. This value varies between `00` (completely transparent) and `FF` (completely opaque).
 
 ### Examples
 
